@@ -7,10 +7,10 @@
 </head>
 <body>
     <header class="top">
-        <p id="conn" class="conn" role="status" aria-live="polite">Procurando o RPC...</p>
+        <p id="conn" class="conn" role="status" aria-live="polite" data-en="Looking for the RPC...">Procurando o RPC...</p>
         <nav class="tabs" role="tablist">
-            <button data-tab="preview" class="active" role="tab">Prévia</button>
-            <button data-tab="config" role="tab">Ajustes</button>
+            <button data-tab="preview" class="active" role="tab" data-en="Preview">Prévia</button>
+            <button data-tab="config" role="tab" data-en="Settings">Ajustes</button>
             <button data-tab="debug" role="tab">Log</button>
         </nav>
     </header>
@@ -23,7 +23,7 @@
                 <p id="username" class="dc-name">Usuário</p>
             </div>
             <div class="dc-activity">
-                <p class="dc-kicker">Jogando</p>
+                <p class="dc-kicker" data-en="Playing">Jogando</p>
                 <div class="dc-row">
                     <div class="dc-icons">
                         <img id="large" class="dc-large" alt="">
@@ -39,7 +39,8 @@
                 <div id="buttons" class="dc-buttons"></div>
             </div>
         </div>
-        <p class="note">É assim que os outros te veem. Os botões só aparecem pra eles, não pra você.</p>
+        <p class="note" data-en="This is how others see you. Buttons only show for them, not for you.">É assim que os outros te veem. Os botões só aparecem pra eles, não pra você.</p>
+        <p class="note" data-en="Not on your profile? In Discord: Settings &gt; Activity Privacy &gt; turn on &quot;Share your detected activities&quot;.">Não aparece no seu perfil? No Discord: Configurações &gt; Privacidade de atividade &gt; ligue "Compartilhar atividades detectadas".</p>
     </section>
 
     <section id="config" class="tab">
@@ -49,83 +50,83 @@
             <p id="miniState"></p>
         </div>
 
-        <label class="row master"><span>Mostrar no Discord</span><input type="checkbox" class="switch" data-key="enabled"></label>
+        <label class="row master"><span data-en="Show on Discord">Mostrar no Discord</span><input type="checkbox" class="switch" data-key="enabled"></label>
 
-        <h2>Texto</h2>
-        <label class="row"><span>Primeira linha</span>
+        <h2 data-en="Text">Texto</h2>
+        <label class="row"><span data-en="First line">Primeira linha</span>
             <select data-preset="detailsText">
-                <option value="{projeto}">Nome do projeto</option>
-                <option value="Editando {projeto}">Editando + projeto</option>
-                <option value="Editando um projeto">Esconder o projeto</option>
-                <option value="">Nada</option>
-                <option value="custom">Meu texto...</option>
+                <option value="{projeto}" data-en="Project name">Nome do projeto</option>
+                <option value="Editando {projeto}" data-en="Editing + project" data-en-value="Editing {project}">Editando + projeto</option>
+                <option value="Editando um projeto" data-en="Hide project" data-en-value="Editing a project">Esconder o projeto</option>
+                <option value="" data-en="Nothing">Nada</option>
+                <option value="custom" data-en="My text...">Meu texto...</option>
             </select>
         </label>
-        <input type="text" class="customText" data-text="detailsText" placeholder="Editando {projeto}">
+        <input type="text" class="customText" data-text="detailsText" placeholder="Editando {projeto}" data-en-ph="Editing {project}">
 
-        <label class="row"><span>Segunda linha</span>
+        <label class="row"><span data-en="Second line">Segunda linha</span>
             <select data-preset="stateText">
-                <option value="{status}">Composição e camadas</option>
-                <option value="{comp}">Só a composição</option>
-                <option value="">Nada</option>
-                <option value="custom">Meu texto...</option>
+                <option value="{status}" data-en="Composition and layers">Composição e camadas</option>
+                <option value="{comp}" data-en="Composition only">Só a composição</option>
+                <option value="" data-en="Nothing">Nada</option>
+                <option value="custom" data-en="My text...">Meu texto...</option>
             </select>
         </label>
-        <input type="text" class="customText" data-text="stateText" placeholder="{comp} ({camadas} camadas)">
+        <input type="text" class="customText" data-text="stateText" placeholder="{comp} ({camadas} camadas)" data-en-ph="{comp} ({layers} layers)">
 
-        <label class="row"><span>Ao passar o mouse no ícone</span>
+        <label class="row"><span data-en="Icon hover text">Texto do ícone</span>
             <select data-preset="largeText">
                 <option value="">Adobe After Effects</option>
-                <option value="{app}">Versão do AE</option>
-                <option value="custom">Meu texto...</option>
+                <option value="{app}" data-en="AE version">Versão do AE</option>
+                <option value="custom" data-en="My text...">Meu texto...</option>
             </select>
         </label>
-        <input type="text" class="customText" data-text="largeText" placeholder="Feito no {app}">
+        <input type="text" class="customText" data-text="largeText" placeholder="Feito no {app}" data-en-ph="Made in {app}">
 
-        <p class="hint" id="varsHint">Variáveis: <code>{projeto}</code> <code>{comp}</code> <code>{camadas}</code> <code>{status}</code> <code>{app}</code>. Durante o render, <code>{status}</code> vira "Renderizando (1 de 3)".</p>
+        <p class="hint" id="varsHint" data-en="Variables: <code>{project}</code> <code>{comp}</code> <code>{layers}</code> <code>{status}</code> <code>{app}</code>. While rendering, <code>{status}</code> becomes &quot;Rendering (1 of 3)&quot;.">Variáveis: <code>{projeto}</code> <code>{comp}</code> <code>{camadas}</code> <code>{status}</code> <code>{app}</code>. Durante o render, <code>{status}</code> vira "Renderizando (1 de 3)".</p>
 
-        <label class="row"><span>Tempo decorrido</span>
+        <label class="row"><span data-en="Elapsed time">Tempo decorrido</span>
             <select data-select="timerMode">
-                <option value="app">Desde que abriu o AE</option>
-                <option value="project">Desde que abriu o projeto</option>
-                <option value="off">Não mostrar</option>
+                <option value="app" data-en="Since AE opened">Desde que abriu o AE</option>
+                <option value="project" data-en="Since project opened">Desde que abriu o projeto</option>
+                <option value="off" data-en="Hide">Não mostrar</option>
             </select>
         </label>
 
-        <h2>Imagem</h2>
-        <label class="row"><span>Ícone grande</span>
+        <h2 data-en="Image">Imagem</h2>
+        <label class="row"><span data-en="Large icon">Ícone grande</span>
             <select id="largeIcon">
-                <option value="old">Logo antigo</option>
-                <option value="new">Logo novo</option>
-                <option value="custom">Minha imagem</option>
+                <option value="old" data-en="Old logo">Logo antigo</option>
+                <option value="new" data-en="New logo">Logo novo</option>
+                <option value="custom" data-en="My image">Minha imagem</option>
             </select>
         </label>
         <div id="customBox" class="custom">
             <img id="customPreview" alt="Prévia do ícone">
             <div class="custom-fields">
-                <button id="pick" class="primary">Escolher imagem do PC</button>
-                <input id="customUrl" type="text" placeholder="ou cole um link https://...">
+                <button id="pick" class="primary" data-en="Choose image from PC">Escolher imagem do PC</button>
+                <input id="customUrl" type="text" placeholder="ou cole um link https://..." data-en-ph="or paste a link https://...">
                 <p id="uploadMsg" class="msg" role="status"></p>
             </div>
         </div>
-        <label class="row"><span>Ícone da ferramenta atual</span><input type="checkbox" class="switch" data-key="smallIcon"></label>
-        <p class="hint">PNG, JPG, GIF ou WEBP. O Discord só aceita imagem por link, então a do PC vai pro litterbox (link público de 72h, renovado sozinho).</p>
+        <label class="row"><span data-en="Current tool icon">Ícone da ferramenta atual</span><input type="checkbox" class="switch" data-key="smallIcon"></label>
+        <p class="hint" data-en="PNG, JPG, GIF or WEBP. Discord only takes images by link, so a file from your PC goes to litterbox (public 72h link, renewed automatically).">PNG, JPG, GIF ou WEBP. O Discord só aceita imagem por link, então a do PC vai pro litterbox (link público de 72h, renovado sozinho).</p>
 
-        <h2>Botões</h2>
-        <div class="pair"><input type="text" data-text="button1Label" placeholder="Texto" maxlength="32" aria-label="Texto do botão 1"><input type="text" data-text="button1Url" placeholder="https://..." aria-label="Link do botão 1"></div>
-        <div class="pair"><input type="text" data-text="button2Label" placeholder="Texto" maxlength="32" aria-label="Texto do botão 2"><input type="text" data-text="button2Url" placeholder="https://..." aria-label="Link do botão 2"></div>
+        <h2 data-en="Buttons">Botões</h2>
+        <div class="pair"><input type="text" data-text="button1Label" placeholder="Texto" data-en-ph="Label" maxlength="32" aria-label="Texto do botão 1"><input type="text" data-text="button1Url" placeholder="https://..." aria-label="Link do botão 1"></div>
+        <div class="pair"><input type="text" data-text="button2Label" placeholder="Texto" data-en-ph="Label" maxlength="32" aria-label="Texto do botão 2"><input type="text" data-text="button2Url" placeholder="https://..." aria-label="Link do botão 2"></div>
 
-        <h2>Nome do jogo</h2>
-        <label class="field"><span>Application ID</span><input type="text" data-text="clientId" placeholder="Vazio usa &quot;After Effects&quot;" inputmode="numeric"></label>
+        <h2 data-en="Game name">Nome do jogo</h2>
+        <label class="field"><span>Application ID</span><input type="text" data-text="clientId" placeholder="Vazio usa &quot;After Effects&quot;" data-en-ph="Empty uses &quot;After Effects&quot;" inputmode="numeric"></label>
         <p id="clientIdMsg" class="hint"></p>
-        <p class="hint">Pra trocar o "Jogando After Effects", crie um app em discord.com/developers/applications com o nome que quiser e cole o ID dele aqui.</p>
+        <p class="hint" data-en="To change &quot;Playing After Effects&quot;, create an app at discord.com/developers/applications with any name and paste its ID here.">Pra trocar o "Jogando After Effects", crie um app em discord.com/developers/applications com o nome que quiser e cole o ID dele aqui.</p>
     </section>
 
     <section id="debug" class="tab">
         <div class="toolbar">
-            <button id="reconnect" class="primary">Reconectar</button>
-            <button id="clearLog">Limpar log</button>
-            <button id="openFolder">Abrir pasta</button>
+            <button id="reconnect" class="primary" data-en="Reconnect">Reconectar</button>
+            <button id="clearLog" data-en="Clear log">Limpar log</button>
+            <button id="openFolder" data-en="Open folder">Abrir pasta</button>
         </div>
         <pre id="status"></pre>
         <pre id="log"></pre>

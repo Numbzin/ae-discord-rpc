@@ -1,6 +1,9 @@
 // After Effects info for the presence engine (rpc.js calls each function with evalScript).
 // ExtendScript is ES3: no JSON, no let; keep non-ASCII text as \u escapes.
 
+// Portuguese when AE is in Portuguese, English otherwise
+var PT = /^pt/i.test(app.isoLanguage);
+
 var lastComp = "";
 var lastCompName = "";
 var lastLayers = "";
@@ -38,24 +41,24 @@ function state() {
                     if (s === RQItemStatus.RENDERING) current = total;
                 }
             }
-            return "Renderizando" + (total > 1 ? " (" + current + " de " + total + ")" : "");
+            return (PT ? "Renderizando" : "Rendering") + (total > 1 ? " (" + current + (PT ? " de " : " of ") + total + ")" : "");
         }
 
         var item = app.project.activeItem;
         if (item instanceof CompItem) {
-            lastComp = item.name + " (" + item.numLayers + (item.numLayers === 1 ? " camada)" : " camadas)");
+            lastComp = item.name + " (" + item.numLayers + (item.numLayers === 1 ? (PT ? " camada)" : " layer)") : (PT ? " camadas)" : " layers)"));
             return lastComp;
         }
         if (item) return item.name;
     } catch (e) {}
-    return lastComp || "Nenhuma composição aberta";
+    return lastComp || (PT ? "Nenhuma composi\u00E7\u00E3o aberta" : "No composition open");
 }
 
 function details() {
     try {
         if (app.project.file) return app.project.file.displayName;
     } catch (e) {}
-    return "Projeto sem título";
+    return PT ? "Projeto sem t\u00EDtulo" : "Untitled project";
 }
 
 // The Discord app has an icon per tool, named after the ToolType value (9012...).

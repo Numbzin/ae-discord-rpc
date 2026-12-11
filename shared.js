@@ -136,9 +136,11 @@
     // {name} placeholders for the text templates -> host .jsx function that fills them
     var TEMPLATE_VARS = {
         projeto: "details",
+        project: "details",
         status: "state",
         comp: "compName",
         camadas: "layerCount",
+        layers: "layerCount",
         app: "smallImageText"
     };
 
