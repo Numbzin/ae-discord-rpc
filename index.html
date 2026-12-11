@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>Discord Rich Presence</title>
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+    <header class="top">
+        <p id="conn" class="conn" role="status" aria-live="polite">Procurando o RPC...</p>
+        <nav class="tabs" role="tablist">
+            <button data-tab="preview" class="active" role="tab">Prévia</button>
+            <button data-tab="config" role="tab">Ajustes</button>
+            <button data-tab="debug" role="tab">Log</button>
+        </nav>
+    </header>
+
+    <section id="preview" class="tab active">
+        <div class="dc">
+            <div class="dc-banner"></div>
+            <div class="dc-head">
+                <img id="avatar" class="dc-avatar" alt="">
+                <p id="username" class="dc-name">Usuário</p>
+            </div>
+            <div class="dc-activity">
+                <p class="dc-kicker">Jogando</p>
+                <div class="dc-row">
+                    <div class="dc-icons">
+                        <img id="large" class="dc-large" alt="">
+                        <img id="small" class="dc-small" alt="">
+                    </div>
+                    <div class="dc-lines">
+                        <p id="appname" class="dc-app"></p>
+                        <p id="details"></p>
+                        <p id="state"></p>
+                        <p id="elapsed" class="dc-time"></p>
+                    </div>
+                </div>
+                <div id="buttons" class="dc-buttons"></div>
+            </div>
+        </div>
+        <p class="note">É assim que os outros te veem. Os botões só aparecem pra eles, não pra você.</p>
+    </section>
+
+    <section id="config" class="tab">
+        <div class="mini" aria-label="Como fica no Discord">
+            <p class="mini-app" id="miniApp">After Effects</p>
+            <p id="miniDetails"></p>
+            <p id="miniState"></p>
+        </div>
+
+        <label class="row master"><span>Mostrar no Discord</span><input type="checkbox" class="switch" data-key="enabled"></label>
+
+        <h2>Texto</h2>
+        <label class="row"><span>Primeira linha</span>
+            <select data-preset="detailsText">
+                <option value="{projeto}">Nome do projeto</option>
+                <option value="Editando {projeto}">Editando + projeto</option>
+                <option value="Editando um projeto">Esconder o projeto</option>
+                <option value="">Nada</option>
+                <option value="custom">Meu texto...</option>
+            </select>
+        </label>
+        <input type="text" class="customText" data-text="detailsText" placeholder="Editando {projeto}">
+
+        <label class="row"><span>Segunda linha</span>
+            <select data-preset="stateText">
+                <option value="{status}">Composição e camadas</option>
+                <option value="{comp}">Só a composição</option>
+                <option value="">Nada</option>
+                <option value="custom">Meu texto...</option>
+            </select>
+        </label>
+        <input type="text" class="customText" data-text="stateText" placeholder="{comp} ({camadas} camadas)">
+
+        <label class="row"><span>Ao passar o mouse no ícone</span>
+            <select data-preset="largeText">
+                <option value="">Adobe After Effects</option>
+                <option value="{app}">Versão do AE</option>
+                <option value="custom">Meu texto...</option>
+            </select>
+        </label>
+        <input type="text" class="customText" data-text="largeText" placeholder="Feito no {app}">
+
+        <p class="hint" id="varsHint">Variáveis: <code>{projeto}</code> <code>{comp}</code> <code>{camadas}</code> <code>{status}</code> <code>{app}</code>. Durante o render, <code>{status}</code> vira "Renderizando (1 de 3)".</p>
+
+        <label class="row"><span>Tempo decorrido</span>
+            <select data-select="timerMode">
+                <option value="app">Desde que abriu o AE</option>
+                <option value="project">Desde que abriu o projeto</option>
+                <option value="off">Não mostrar</option>
+            </select>
+        </label>
+
+        <h2>Imagem</h2>
+        <label class="row"><span>Ícone grande</span>
+            <select id="largeIcon">
+                <option value="old">Logo antigo</option>
+                <option value="new">Logo novo</option>
+                <option value="custom">Minha imagem</option>
+            </select>
+        </label>
+        <div id="customBox" class="custom">
+            <img id="customPreview" alt="Prévia do ícone">
+            <div class="custom-fields">
+                <button id="pick" class="primary">Escolher imagem do PC</button>
+                <input id="customUrl" type="text" placeholder="ou cole um link https://...">
+                <p id="uploadMsg" class="msg" role="status"></p>
+            </div>
+        </div>
+        <label class="row"><span>Ícone da ferramenta atual</span><input type="checkbox" class="switch" data-key="smallIcon"></label>
+        <p class="hint">PNG, JPG, GIF ou WEBP. O Discord só aceita imagem por link, então a do PC vai pro litterbox (link público de 72h, renovado sozinho).</p>
+
+        <h2>Botões</h2>
+        <div class="pair"><input type="text" data-text="button1Label" placeholder="Texto" maxlength="32" aria-label="Texto do botão 1"><input type="text" data-text="button1Url" placeholder="https://..." aria-label="Link do botão 1"></div>
+        <div class="pair"><input type="text" data-text="button2Label" placeholder="Texto" maxlength="32" aria-label="Texto do botão 2"><input type="text" data-text="button2Url" placeholder="https://..." aria-label="Link do botão 2"></div>
+
+        <h2>Nome do jogo</h2>
+        <label class="field"><span>Application ID</span><input type="text" data-text="clientId" placeholder="Vazio usa &quot;After Effects&quot;" inputmode="numeric"></label>
+        <p id="clientIdMsg" class="hint"></p>
+        <p class="hint">Pra trocar o "Jogando After Effects", crie um app em discord.com/developers/applications com o nome que quiser e cole o ID dele aqui.</p>
+    </section>
+
+    <section id="debug" class="tab">
+        <div class="toolbar">
+            <button id="reconnect" class="primary">Reconectar</button>
+            <button id="clearLog">Limpar log</button>
+            <button id="openFolder">Abrir pasta</button>
+        </div>
+        <pre id="status"></pre>
+        <pre id="log"></pre>
+    </section>
+
+    <script src="libs/CSInterface.js"></script>
+    <script src="shared.js"></script>
+    <script src="panel.js"></script>
+</body>
+</html>
